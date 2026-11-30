@@ -126,14 +126,14 @@ footer strong{display:block;margin-bottom:4px;color:#e2c995;font-size:12px;lette
 
 const collaborations = [
   {
-    title: "Collaboration 01",
+    title: "GAM-CANLAON × BCF",
     image1: "3_20261201_064422_0002.jpg",
     image2: "1_20261201_064422_0000.jpg",
     message: "A memorable gathering filled with faith, friendship, unity, and fellowship! We, GAM-CANLAON, would like to express our heartfelt gratitude to BCF for warmly inviting us to be part of this special camp. Thank you for giving us the opportunity to connect, worship, share experiences, and build meaningful friendships with fellow young people. It was truly a wonderful opportunity to grow together in faith, strengthen our relationship with God, and create unforgettable memories. May this collaboration be the beginning of more meaningful gatherings, stronger connections, and greater fellowship between our groups. Thank you, BCF, for the warm invitation and for making us part of this experience. We are grateful to have shared this moment with you!, Different groups, one faith, united in Christ."
   },
 
   {
-    title: "Collaboration 02",
+    title: "GAM-CANLAON × JTR",
     image1: "3_20261201_064422_0002.jpg",
     image2: "2_20261201_064422_0001.jpg",
     message: "A NEW EXPERIENCE, A NEW JOURNEY OF FAITH! For the first time, we are grateful and excited to be part of the JTR YOUTH FOR REVIVAL CAMP in Bayawan City this December 2026! On behalf of GAM-Canlaon Youth, we would like to extend our heartfelt gratitude to JTR Youth for Revival – Bayawan for inviting us to join this meaningful camp. May this gathering be an opportunity to strengthen our faith, build new friendships, grow spiritually, and create unforgettable memories together as one community of young believers. We are truly blessed and excited to be part of this journey. Looking forward to what God has prepared for us!. ONE FAITH. ONE PURPOSE. ONE GENERATION FOR CHRIST. ❤️‍🔥"
@@ -203,8 +203,8 @@ collaborations.forEach((collab, index) => {
   photos.className = "photos";
 
   [
-    {src: collab.image1, label: "IMAGE 01"},
-    {src: collab.image2, label: "IMAGE 02"}
+    {src: collab.image1, label: ""},
+    {src: collab.image2, label: ""}
   ].forEach(photoData => {
     const button = document.createElement("button");
     button.type = "button";
