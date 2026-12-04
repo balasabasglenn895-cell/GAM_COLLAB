@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b0b">
+  <title>BAYAWAN CAMP 2026</title>
+  <style>
+    :root {
+      --gold: #f4bd62;
+      --gold-light: #ffe1a3;
+      --cream: #fff8ed;
+      --muted: #c8b9ad;
+      --panel: rgba(22, 17, 17, .78);
+      --line: rgba(255, 220, 170, .18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      background: #100b0b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    /* Layered ember/fire atmosphere; works offline without external images. */
+    .fire-bg {
+      position: fixed; inset: 0; z-index: -3; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 105%, rgba(255, 75, 12, .34), transparent 43%),
+        radial-gradient(ellipse at 12% 100%, rgba(255, 145, 28, .19), transparent 35%),
+        radial-gradient(ellipse at 88% 100%, rgba(190, 35, 8, .25), transparent 38%),
+        linear-gradient(180deg, #090909 0%, #160e0c 58%, #24100b 100%);
+    }
+    .fire-bg::before, .fire-bg::after {
+      content: ""; position: absolute; inset: auto -15% -22%;
+      height: 62%; filter: blur(38px); opacity: .72;
+      background: radial-gradient(ellipse at 50% 100%, #ff4a0a 0%, #b92308 26%, transparent 69%);
+      animation: flameGlow 5s ease-in-out infinite alternate;
+    }
+    .fire-bg::after {
+      inset: auto -20% -28%; height: 52%; opacity: .45; filter: blur(54px);
+      background: radial-gradient(ellipse at 50% 100%, #ffb12e 0%, #ed4a0b 22%, transparent 68%);
+      animation-duration: 7s; animation-direction: alternate-reverse;
+    }
+    .embers { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .ember {
+      position: absolute; bottom: -18px; width: 3px; height: 3px; border-radius: 50%;
+      background: #ffbd64; box-shadow: 0 0 9px 3px rgba(255, 103, 25, .45);
+      animation: rise linear infinite; opacity: 0;
+    }
+    @keyframes rise {
+      0% { transform: translate3d(0, 0, 0) scale(.5); opacity: 0; }
+      12% { opacity: .9; }
+      85% { opacity: .65; }
+      100% { transform: translate3d(var(--drift), -110vh, 0) scale(1.15); opacity: 0; }
+    }
+    @keyframes flameGlow { from { transform: scaleX(.92) translateY(2%); } to { transform: scaleX(1.08) translateY(-2%); } }
+    .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    header { padding: 25px 0 12px; }
+    .brand-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo-upload-group { display: flex; align-items: center; gap: 12px; }
+    .logo-slot {
+      width: 76px; height: 76px; border: 1px solid rgba(255, 220, 170, .45);
+      border-radius: 16px; display: grid; place-items: center; overflow: hidden;
+      background: rgba(255,255,255,.075); color: #ffe1a3; flex: 0 0 auto;
+      box-shadow: 0 0 20px rgba(244,189,98,.08);
+    }
+    .logo-slot img { width: 100%; height: 100%; object-fit: contain; padding: 5px; display: block; }
+    .logo-slot .placeholder { display: none; font-size: 11px; font-weight: 850; letter-spacing: .08em; text-align: center; line-height: 1.5; }
+    .brand-note { color: var(--muted); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+    .brand-title { font-size: 13px; font-weight: 800; letter-spacing: .16em; margin-top: 4px; }
+    .hero { text-align: center; padding: 75px 0 55px; position: relative; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; color: var(--gold-light);
+      font-size: 11px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 30px; height: 1px; background: var(--gold); opacity: .7; }
+    h1 {
+      margin: 17px 0 10px; font-size: clamp(48px, 10vw, 104px); line-height: .98;
+      font-weight: 950; letter-spacing: -.065em; text-transform: uppercase;
+      background: linear-gradient(180deg, #fff8e8 5%, #f6c878 53%, #c76a2d 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 8px 25px rgba(237, 87, 21, .18));
+    }
+    .theme-label { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+    .theme { max-width: 750px; margin: 12px auto 18px; font-size: clamp(18px, 3.2vw, 27px); font-weight: 750; letter-spacing: .035em; line-height: 1.35; }
+    .date-line { color: var(--muted); font-size: 13px; letter-spacing: .14em; font-weight: 650; }
+    .date-line span { color: var(--gold-light); }
+    .countdown-wrap {
+      width: min(760px, 100%); margin: 38px auto 0; padding: 22px;
+      border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      box-shadow: 0 22px 70px rgba(0,0,0,.25); backdrop-filter: blur(12px);
+    }
+    .countdown-heading { color: var(--gold-light); font-size: 10px; letter-spacing: .24em; font-weight: 850; text-transform: uppercase; margin-bottom: 18px; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .time-box { padding: 13px 5px; border-radius: 14px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); }
+    .time-number { display: block; font-size: clamp(28px, 6vw, 47px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+    .time-unit { display: block; margin-top: 8px; color: #b9a99b; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .countdown-status { color: var(--muted); font-size: 12px; margin-top: 15px; min-height: 18px; }
+    section { padding: 30px 0 55px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 19px; }
+    .section-kicker { color: var(--gold); font-size: 10px; letter-spacing: .22em; font-weight: 850; text-transform: uppercase; }
+    h2 { font-size: clamp(25px, 5vw, 36px); letter-spacing: -.04em; margin: 7px 0 0; }
+    .section-description { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 8px 0 0; }
+    .panel {
+      border: 1px solid var(--line); border-radius: 20px; padding: 23px;
+      background: var(--panel); box-shadow: 0 20px 60px rgba(0,0,0,.22); backdrop-filter: blur(10px);
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 17px; }
+    button, .upload-label {
+      border: 1px solid rgba(244,189,98,.35); color: var(--gold-light);
+      background: rgba(244,189,98,.09); border-radius: 10px; padding: 10px 14px;
+      font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; transition: .2s ease;
+    }
+    button:hover, .upload-label:hover { background: rgba(244,189,98,.18); border-color: var(--gold); transform: translateY(-1px); }
+    button.primary { color: #21130a; background: linear-gradient(135deg, #ffe0a1, #d98b3d); border: 0; }
+    button.danger { color: #ffb4a8; border-color: rgba(255,110,90,.3); background: rgba(255,80,60,.08); }
+    .member-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .member {
+      display: flex; align-items: center; gap: 12px; min-width: 0;
+      padding: 13px 14px; border-radius: 13px; border: 1px solid rgba(255,255,255,.075);
+      background: rgba(255,255,255,.035);
+    }
+    .member-number { color: var(--gold); font-size: 11px; font-weight: 850; width: 25px; flex: 0 0 25px; }
+    .member-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+    .empty { color: #b9a99b; text-align: center; padding: 25px 10px; font-size: 13px; border: 1px dashed rgba(255,255,255,.13); border-radius: 13px; grid-column: 1 / -1; }
+    .unofficial-section { padding-top: 0; }
+    .unofficial-panel { border-color: rgba(255,255,255,.12); background: rgba(12,12,12,.72); }
+    .unofficial-tag { color: #d5c7bb; border: 1px solid rgba(255,255,255,.22); border-radius: 99px; padding: 6px 10px; font-size: 9px; font-weight: 850; letter-spacing: .15em; }
+    footer { text-align: center; padding: 25px 0 42px; color: #9e8d80; font-size: 11px; letter-spacing: .08em; }
+    footer strong { color: var(--gold-light); }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 26px, 1120px); }
+      header { padding-top: 17px; }
+      .logo-slot { width: 68px; height: 68px; border-radius: 13px; }
+      .logo-upload-group { gap: 9px; }
+      .brand-row { gap: 12px; }
+      .hero { padding: 62px 0 42px; }
+      .countdown-wrap { padding: 15px 11px; margin-top: 28px; }
+      .countdown { gap: 6px; }
+      .time-box { padding: 12px 2px; }
+      .panel { padding: 17px; }
+      .member-list { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fire-bg"></div>
+  <div class="embers" id="embers" aria-hidden="true"></div>
+
+  <header class="shell">
+    <div class="brand-row">
+      <div class="logo-upload-group" aria-label="Camp logos">
+        <!-- LOGO 01: Change the src value to your first logo filename or image URL. -->
+        <div class="logo-slot">
+          <img src="logo1.png" alt="First camp logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <span class="placeholder">LOGO 01</span>
+        </div>
+        <!-- LOGO 02: Change the src value to your second logo filename or image URL. -->
+        <div class="logo-slot">
+          <img src="logo2.png" alt="Second camp logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <span class="placeholder">LOGO 02</span>
+        </div>
+      </div>
+      <div>
+        <div class="brand-note">Faith • Fellowship • Purpose</div>
+        <div class="brand-title">CAMP GATHERING 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell hero">
+      <div class="eyebrow">A gathering of faith</div>
+      <h1>Bayawan Camp</h1>
+      <div class="theme-label">Camp Theme</div>
+      <p class="theme">“FIGHT THE GOOD FIGHT OF FAITH”</p>
+      <p class="date-line"><span>DECEMBER 21–24, 2026</span> &nbsp;|&nbsp; BAYAWAN</p>
+
+      <div class="countdown-wrap">
+        <div class="countdown-heading">Countdown to December 21, 2026</div>
+        <div class="countdown" aria-live="polite">
+          <div class="time-box"><span class="time-number" id="days">---</span><span class="time-unit">Days</span></div>
+          <div class="time-box"><span class="time-number" id="hours">--</span><span class="time-unit">Hours</span></div>
+          <div class="time-box"><span class="time-number" id="minutes">--</span><span class="time-unit">Minutes</span></div>
+          <div class="time-box"><span class="time-number" id="seconds">--</span><span class="time-unit">Seconds</span></div>
+        </div>
+        <div class="countdown-status" id="countdownStatus">Every moment brings us closer.</div>
+      </div>
+    </div>
+
+    <section class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Camp registration</div>
+          <h2>Official Participants</h2>
+          <p class="section-description">Confirmed participants joining the upcoming camp.</p>
+        </div>
+        <span class="unofficial-tag" id="officialCount">0 MEMBERS</span>
+      </div>
+      <div class="panel">
+<div class="member-list" id="officialList"></div>
+</div>
+    </section>
+
+    <section class="shell unofficial-section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">For reference only</div>
+          <h2>Unofficial List</h2>
+          <p class="section-description">Tentative names that are not yet confirmed.</p>
+        </div>
+        <span class="unofficial-tag" id="unofficialCount">0 MEMBERS</span>
+      </div>
+      <div class="panel unofficial-panel">
+<div class="member-list" id="unofficialList"></div>
+</div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <strong>BAYAWAN CAMP 2026</strong><br>
+    FIGHT THE GOOD FIGHT OF FAITH
+  </footer>
+
+  <script>
+    // All names are stored in one list. Each member can be switched between
+    // OFFICIAL LIST and UNOFFICIAL LIST using the status selector.
+    const campMembers = [
+      { name: "Zoe", status: "official" },
+      { name: "Hyacinth", status: "official" },
+      { name: "Louise", status: "official" },
+      { name: "Renzy", status: "official" },
+      { name: "Kyns", status: "official" },
+      { name: "Glenn", status: "official" },
+      { name: "Shine", status: "official" },
+      { name: "Christine", status: "official" },
+      { name: "Alex", status: "official" },
+      { name: "Rodel", status: "official" },
+      { name: "Xyryn", status: "official" },
+      { name: "Chona", status: "official" },
+      { name: "Justine", status: "official" }
+    ];
+
+    function renderList(type) {
+      const isOfficial = type === "official";
+      const members = campMembers.filter(member => member.status === type);
+      const list = document.getElementById(isOfficial ? "officialList" : "unofficialList");
+      const count = document.getElementById(isOfficial ? "officialCount" : "unofficialCount");
+      count.textContent = `${members.length} ${members.length === 1 ? "MEMBER" : "MEMBERS"}`;
+      list.innerHTML = "";
+
+      if (!members.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = isOfficial ? "No official participants added yet." : "No unofficial names listed yet.";
+        list.appendChild(empty);
+        return;
+      }
+
+      members.forEach((member, index) => {
+        const item = document.createElement("div");
+        item.className = "member";
+        const number = document.createElement("span");
+        number.className = "member-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const label = document.createElement("span");
+        label.className = "member-name";
+        label.textContent = member.name;
+        item.append(number, label);
+        list.appendChild(item);
+      });
+    }
+
+    function renderAllLists() {
+      renderList("official");
+      renderList("unofficial");
+    }
+
+    renderAllLists();
+
+    // Countdown ends at the start of December 21, 2026, Philippine time.
+    const campStart = new Date("2026-12-21T00:00:00+08:00").getTime();
+    function updateCountdown() {
+      const remaining = campStart - Date.now();
+      const status = document.getElementById("countdownStatus");
+      if (remaining <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => document.getElementById(id).textContent = "0");
+        status.textContent = remaining > -4 * 86400000 ? "The camp has started. Let the gathering begin!" : "The countdown has ended. Thank you for being part of the camp.";
+        return;
+      }
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      status.textContent = "Counting down to the first day of camp.";
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Floating ember particles.
+    const emberLayer = document.getElementById("embers");
+    for (let i = 0; i < 34; i++) {
+      const ember = document.createElement("i");
+      ember.className = "ember";
+      ember.style.left = `${Math.random() * 100}%`;
+      ember.style.setProperty("--drift", `${Math.round(Math.random() * 150 - 75)}px`);
+      ember.style.animationDuration = `${7 + Math.random() * 11}s`;
+      ember.style.animationDelay = `${Math.random() * 12}s`;
+      ember.style.transform = `scale(${0.5 + Math.random()})`;
+      emberLayer.appendChild(ember);
+    }
+  </script>
+</body>
+</html>
