@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>GAM-CANLAON YOUTH | Birthday Tracker</title>
+<style>
+:root{
+  --bg:#080b12;--panel:#111827;--panel2:#172033;
+  --gold:#d8b779;--gold2:#f3dba8;--white:#f8fafc;
+  --muted:#9ca9bc;--line:rgba(216,183,121,.20);
+  --green:#36c98b;--blue:#8bbcff;--orange:#f2bd70;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{
+  text-align:center;padding:40px 15px 34px;
+  background:linear-gradient(145deg,#192338,#080b12 78%);
+  border-bottom:1px solid var(--line)
+}
+.logo{
+  width:56px;height:56px;margin:0 auto 15px;display:grid;place-items:center;
+  border:1px solid var(--gold);border-radius:16px;color:var(--gold2);
+  font-size:24px;font-weight:800;letter-spacing:1px
+}
+header h1{font-size:clamp(23px,5vw,35px);letter-spacing:2px;margin:0}
+header h1 span{color:var(--gold2)}
+header p{color:var(--muted);font-size:11px;letter-spacing:2px;margin:11px 0 0}
+.container{width:min(1080px,94%);margin:32px auto 55px}
+.intro{text-align:center;margin:0 auto 34px;max-width:650px}
+.intro h2{color:var(--gold2);font-size:19px;letter-spacing:1px;margin:0 0 10px}
+.intro p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.section{margin-top:35px}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-heading h2{font-size:14px;letter-spacing:1px;margin:0;white-space:nowrap}
+.section-heading h2 span{color:var(--gold2)}
+.section-heading .line{height:1px;background:var(--line);flex:1}
+.count{color:var(--muted);font-size:10px;white-space:nowrap}
+.birthday-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{
+  background:var(--panel);border:1px solid rgba(255,255,255,.08);
+  border-radius:15px;padding:18px;transition:border-color .2s,transform .2s;
+  min-width:0
+}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card.today{border-color:var(--green);background:linear-gradient(130deg,#10271f,#111827)}
+.card.soon{border-color:rgba(216,183,121,.55)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h3{font-size:15px;line-height:1.4;margin:0;font-weight:700}
+.badge{
+  flex-shrink:0;padding:6px 9px;border-radius:20px;background:#263246;
+  color:#d4deeb;font-size:9px;font-weight:700;letter-spacing:.45px;text-align:center
+}
+.badge.today{background:rgba(54,201,139,.15);color:#65e6ae}
+.badge.soon{background:rgba(216,183,121,.15);color:var(--gold2)}
+.badge.celebrated{background:rgba(139,188,255,.13);color:var(--blue)}
+.birthday-date{color:var(--gold2);font-size:13px;margin-top:15px}
+.age{color:var(--muted);font-size:12px;margin-top:9px;line-height:1.8}
+.age strong{color:var(--white)}
+.status-message{
+  border-top:1px solid rgba(255,255,255,.07);padding-top:11px;
+  margin-top:12px;color:var(--muted);font-size:11px;line-height:1.5
+}
+.empty{grid-column:1/-1;padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:25px 15px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}
+footer strong{color:var(--gold2)}
+@media(max-width:520px){
+  header{padding:32px 12px}
+  .birthday-grid{grid-template-columns:1fr}
+  .section-heading h2{font-size:12px}
+  .container{width:92%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">G</div>
+  <h1>GAM-CANLAON <span>YOUTH</span></h1>
+  <p>OFFICIAL BIRTHDAY TRACKER</p>
+</header>
+
+<main class="container">
+  <div class="intro">
+    <h2>CELEBRATING LIFE &amp; BLESSINGS</h2>
+    <p>Recognizing and celebrating the birthdays of our GAM-CANLAON Youth members and pastors.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2><span>01.</span> UPCOMING BIRTHDAYS</h2><div class="line"></div>
+      <div class="count" id="upcomingCount"></div>
+    </div>
+    <div class="birthday-grid" id="upcomingList"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2><span>02.</span> NEXT YEAR BIRTHDAYS</h2><div class="line"></div>
+      <div class="count" id="nextCount"></div>
+    </div>
+    <div class="birthday-grid" id="nextList"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2><span>03.</span> PTRA. / PTR. BIRTHDAYS</h2><div class="line"></div>
+      <div class="count" id="pastorCount"></div>
+    </div>
+    <div class="birthday-grid" id="pastorList"></div>
+  </section>
+</main>
+
+<footer>
+  <strong>GAM-CANLAON YOUTH</strong><br>
+  Celebrating lives, blessings, and another year of God's goodness.<br>
+  © <span id="footerYear"></span> GAM-CANLAON YOUTH
+</footer>
+
+<script>
+// =====================================================
+// BIRTHDAY DATABASE
+// "turning" is the age they will reach on the listed date.
+// The birth year is calculated automatically from it.
+// =====================================================
+const birthdays = [
+  // DECEMBER 2026
+  {name:"Ate Faith",month:12,day:8,turning:21,year:2026,group:"upcoming"},
+  {name:"Renzy Mae Arañez",month:12,day:9,turning:13,year:2026,group:"upcoming"},
+  {name:"Alex",month:12,day:28,turning:17,year:2026,group:"upcoming"},
+  {name:"Bevirly Kyns Regala",month:12,day:31,turning:16,year:2026,group:"upcoming"},
+
+  // NEXT YEAR: 2027
+  {name:"Chona Mae Magalliano",month:1,day:1,turning:15,year:2027,group:"next"},
+  {name:"Justine Abarquez",month:1,day:23,turning:15,year:2027,group:"next"},
+  {name:"Judy Ann Larida",month:1,day:27,turning:22,year:2027,group:"next"},
+  {name:"Jeaneth Mihay",month:2,day:10,turning:22,year:2027,group:"next"},
+  {name:"Rodel",month:3,day:14,turning:25,year:2027,group:"next"},
+  {name:"Jane Fajardo",month:3,day:30,turning:22,year:2027,group:"next"},
+  {name:"Xyrel Paradero",month:3,day:31,turning:19,year:2027,group:"next"},
+  {name:"Shaine Mahumot",month:4,day:8,turning:16,year:2027,group:"next"},
+  {name:"Honeylee Antoque",month:4,day:26,turning:29,year:2027,group:"next"},
+  {name:"John Mark Benonggil",month:5,day:7,turning:19,year:2027,group:"next"},
+  {name:"Christine Abendan",month:5,day:22,turning:16,year:2027,group:"next"},
+  {name:"Glenn Balasabas",month:6,day:12,turning:17,year:2027,group:"next"},
+  {name:"Hyacinth Regala Antoque",month:6,day:19,turning:24,year:2027,group:"next"},
+  {name:"John Carlo Caramayramay",month:8,day:7,turning:21,year:2027,group:"next"},
+  {name:"Je Shine",month:8,day:8,turning:12,year:2027,group:"next"},
+
+  // PTRA. / PTR. BIRTHDAYS
+  {name:"Ptra. Argelyn Mahumot",month:10,day:8,turning:47,year:2027,group:"pastor"},
+  {name:"Ptr. Renato Mahumot",month:10,day:10,turning:50,year:2027,group:"pastor"},
+  {name:"Ptr. Jason Caramayramay",month:10,day:20,turning:29,year:2027,group:"pastor"},
+  {name:"Ptra. Annaliza Antoque",month:8,day:6,turning:55,year:2027,group:"pastor"}
+];
+
+birthdays.forEach(person=>{
+  person.birthYear=person.year-person.turning;
+});
+
+const monthNames=[
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
+];
+
+// Get today's calendar date in Philippine time.
+function getTodayPH(){
+  const parts=new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Asia/Manila",
+    year:"numeric",month:"2-digit",day:"2-digit"
+  }).formatToParts(new Date());
+  const value=type=>Number(parts.find(part=>part.type===type).value);
+  return {year:value("year"),month:value("month"),day:value("day")};
+}
+
+function ordinal(number){
+  const lastTwo=number%100;
+  if(lastTwo>=11&&lastTwo<=13)return number+"th";
+  if(number%10===1)return number+"st";
+  if(number%10===2)return number+"nd";
+  if(number%10===3)return number+"rd";
+  return number+"th";
+}
+
+function currentAge(person,today){
+  let age=today.year-person.birthYear;
+  if(today.month<person.month ||
+    (today.month===person.month && today.day<person.day)){
+    age--;
+  }
+  return age;
+}
+
+// Returns the next birthday date and age they will turn.
+function getNextBirthday(person,today){
+  let year=today.year;
+  const todayUTC=Date.UTC(today.year,today.month-1,today.day);
+  let birthdayUTC=Date.UTC(year,person.month-1,person.day);
+  if(birthdayUTC<todayUTC)year++;
+  return {
+    year,
+    timestamp:Date.UTC(year,person.month-1,person.day),
+    age:year-person.birthYear
+  };
+}
+
+function createCard(person,today){
+  const next=getNextBirthday(person,today);
+  const todayUTC=Date.UTC(today.year,today.month-1,today.day);
+  const daysLeft=Math.round((next.timestamp-todayUTC)/86400000);
+  const age=currentAge(person,today);
+
+  // "Celebrated" means this year's birthday has already passed.
+  const thisYearsBirthday=Date.UTC(today.year,person.month-1,person.day);
+  const celebrated=thisYearsBirthday<todayUTC;
+
+  let status="UPCOMING";
+  let badgeClass="";
+  let message=daysLeft+" days until the birthday.";
+
+  if(daysLeft===0){
+    status="TODAY";
+    badgeClass="today";
+    message="Wishing you a blessed and joyful birthday!";
+  }else if(celebrated){
+    status="CELEBRATED";
+    badgeClass="celebrated";
+    message="Birthday celebrated this year. Next birthday: "+daysLeft+" days left.";
+  }else if(daysLeft<=5){
+    status=daysLeft+" DAYS LEFT";
+    badgeClass="today";
+    message="Your birthday is almost here!";
+  }else if(daysLeft<=10){
+    status=daysLeft+" DAYS LEFT";
+    badgeClass="soon";
+    message="Get ready for your special day!";
+  }else if(daysLeft<=30){
+    status=daysLeft+" DAYS LEFT";
+    badgeClass="soon";
+    message="Your birthday is coming soon.";
+  }else{
+    status="UPCOMING";
+    message=daysLeft+" days left until the birthday.";
+  }
+
+  const card=document.createElement("article");
+  card.className="card"+
+    (daysLeft===0?" today":daysLeft<=30&&!celebrated?" soon":"");
+
+  const top=document.createElement("div");
+  top.className="card-top";
+
+  const name=document.createElement("h3");
+  name.textContent=person.name;
+
+  const badge=document.createElement("span");
+  badge.className="badge "+badgeClass;
+  badge.textContent=status;
+  top.append(name,badge);
+
+  const date=document.createElement("div");
+  date.className="birthday-date";
+  date.textContent=monthNames[person.month-1]+" "+person.day+", "+next.year;
+
+  const ageBox=document.createElement("div");
+  ageBox.className="age";
+
+  const currentLine=document.createElement("div");
+  currentLine.append("Current age: ");
+  const currentStrong=document.createElement("strong");
+  currentStrong.textContent=age+" years old";
+  currentLine.append(currentStrong);
+
+  const nextLine=document.createElement("div");
+  nextLine.append("Birthday: ");
+  const nextStrong=document.createElement("strong");
+  nextStrong.textContent=ordinal(next.age)+" Birthday";
+  nextLine.append(nextStrong);
+
+  ageBox.append(currentLine,nextLine);
+
+  const note=document.createElement("div");
+  note.className="status-message";
+  note.textContent=message;
+
+  card.append(top,date,ageBox,note);
+  return card;
+}
+
+function render(){
+  const today=getTodayPH();
+  const groups={
+    upcoming:birthdays.filter(person=>person.group==="upcoming"),
+    next:birthdays.filter(person=>person.group==="next"),
+    pastor:birthdays.filter(person=>person.group==="pastor")
+  };
+
+  // Sort each section by the next upcoming birthday.
+  Object.values(groups).forEach(list=>{
+    list.sort((a,b)=>
+      getNextBirthday(a,today).timestamp-getNextBirthday(b,today).timestamp
+    );
+  });
+
+  function displayList(elementId,list){
+    const container=document.getElementById(elementId);
+    container.replaceChildren();
+    if(list.length===0){
+      const empty=document.createElement("div");
+      empty.className="empty";
+      empty.textContent="No birthdays listed.";
+      container.append(empty);
+      return;
+    }
+    list.forEach(person=>container.append(createCard(person,today)));
+  }
+
+  displayList("upcomingList",groups.upcoming);
+  displayList("nextList",groups.next);
+  displayList("pastorList",groups.pastor);
+
+  document.getElementById("upcomingCount").textContent=groups.upcoming.length+" PEOPLE";
+  document.getElementById("nextCount").textContent=groups.next.length+" PEOPLE";
+  document.getElementById("pastorCount").textContent=groups.pastor.length+" PEOPLE";
+  document.getElementById("footerYear").textContent=today.year;
+}
+
+render();
+// Refresh the age and birthday status periodically; no clock is displayed.
+setInterval(render,60000);
+</script>
+</body>
+</html>
