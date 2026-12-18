@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayawan Camp 2026 Registration</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f1eb;color:#38291d;padding:18px}
+.container{max-width:620px;margin:auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 5px 25px #0001}
+header{background:#563b27;color:#fff;text-align:center;padding:35px 20px}
+header h1{font-size:25px;margin-bottom:12px}
+header p{color:#ead9c1;font-size:13px;margin-top:6px}
+.content{padding:25px}
+.section{font-size:17px;font-weight:bold;color:#65452c;margin:22px 0 15px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;margin-bottom:17px;border:1px solid #ddd;border-radius:9px;font-size:14px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #b99a70;border-color:transparent}
+textarea{min-height:75px;resize:vertical}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:normal;margin:15px 0;line-height:1.5}
+.check input{width:auto;margin:2px 0 0}
+button{width:100%;padding:15px;border:0;border-radius:9px;background:#65452c;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.notice{padding:14px;background:#f6f0e7;border-radius:9px;font-size:12px;line-height:1.6;margin:15px 0}
+#status{display:none;padding:16px;border-radius:9px;margin-top:18px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
+.success{display:block!important;background:#eaf7ed;color:#176b32}
+.error{display:block!important;background:#fff0ed;color:#a52d20}
+footer{text-align:center;padding:20px;font-size:11px;color:#888}
+.hidden-field{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>GAM-CANLAON YOUTH</h1>
+<p>BAYAWAN CAMP 2026</p><br>
+<h2>REGISTRATION FORM</h2>
+<p>FIGHT THE GOOD FIGHT OF FAITH</p>
+<p>DECEMBER 21–24, 2026</p>
+</header>
+<div class="content">
+<form id="registrationForm">
+<div class="section">01 — Personal Information</div>
+<label for="fullname">Full Name *</label>
+<input id="fullname" maxlength="100" required placeholder="Complete name">
+<label for="age">Age *</label>
+<input id="age" type="number" min="1" max="100" required placeholder="Your age">
+<label for="gender">Gender *</label>
+<select id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option></select>
+<label for="birthdate">Birth Date *</label>
+<input id="birthdate" type="date" required>
+
+<div class="section">02 — Contact Information</div>
+<label for="phone">Mobile Number *</label>
+<input id="phone" type="tel" maxlength="20" placeholder="09XXXXXXXXX" required>
+<label for="address">Complete Address *</label>
+<textarea id="address" maxlength="300" placeholder="Your address" required></textarea>
+<label for="church">Church / Youth Group *</label>
+<input id="church" maxlength="120" placeholder="Church or youth group" required>
+
+<div class="section">03 — Emergency Contact</div>
+<label for="emergency">Emergency Contact Person *</label>
+<input id="emergency" maxlength="100" placeholder="Full name" required>
+<label for="emergencyPhone">Emergency Contact Number *</label>
+<input id="emergencyPhone" type="tel" maxlength="20" placeholder="09XXXXXXXXX" required>
+
+<div class="section">04 — Parent / Guardian</div>
+<p style="font-size:12px;color:#777;margin-bottom:15px">Required for participants below 18 years old.</p>
+<label for="guardian">Parent / Guardian Full Name</label>
+<input id="guardian" maxlength="100" placeholder="Parent or guardian name">
+<label for="guardianPhone">Parent / Guardian Contact Number</label>
+<input id="guardianPhone" maxlength="20" placeholder="Contact number">
+<label class="check"><input type="checkbox" id="guardianConsent">I confirm that my parent/legal guardian has given permission for my participation if I am below 18.</label>
+
+<div class="section">05 — Additional Information</div>
+<label for="notes">Special Requests / Notes</label>
+<textarea id="notes" maxlength="500" placeholder="Optional information"></textarea>
+<div class="hidden-field" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<div class="notice"><strong>IMPORTANT:</strong> Please check your information before submitting. Submitting this form does not automatically confirm your camp attendance. The organizers may contact you for verification.</div>
+<label class="check"><input type="checkbox" id="agreement" required>I confirm that my information is accurate and agree to its use for Bayawan Camp 2026 registration and coordination.</label>
+<button id="submitBtn" type="submit">SUBMIT REGISTRATION</button>
+</form>
+<div id="status" role="status" aria-live="polite"></div>
+</div>
+<footer>GAM-CANLAON YOUTH © 2026<br>FIGHT THE GOOD FIGHT OF FAITH</footer>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAiCs2qkAQOQ8ezr20Z8a1fOlC_dJmKH6o",
+  authDomain: "bayawan-camp-2026.firebaseapp.com",
+  projectId: "bayawan-camp-2026",
+  storageBucket: "bayawan-camp-2026.firebasestorage.app",
+  messagingSenderId: "291081944557",
+  appId: "1:291081944557:web:59604e3ec129a27086bbe4",
+  measurementId: "G-XRGCF4Y6XM"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const form = document.getElementById("registrationForm");
+const button = document.getElementById("submitBtn");
+const statusBox = document.getElementById("status");
+const get = id => document.getElementById(id).value.trim();
+
+function showMessage(message, type) {
+  statusBox.className = type;
+  statusBox.textContent = message;
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (get("website")) return;
+
+  const age = Number(get("age"));
+  const guardianConsent = document.getElementById("guardianConsent").checked;
+
+  if (!Number.isInteger(age) || age < 1 || age > 100) {
+    showMessage("Please enter a valid age.", "error");
+    return;
+  }
+  if (age < 18 && (!get("guardian") || !get("guardianPhone") || !guardianConsent)) {
+    showMessage("Participants below 18 must provide parent/guardian details and permission.", "error");
+    return;
+  }
+  if (new Date(get("birthdate")) > new Date()) {
+    showMessage("Birth date cannot be in the future.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+
+  const registration = {
+    fullname: get("fullname"),
+    age,
+    gender: get("gender"),
+    birthdate: get("birthdate"),
+    phone: get("phone"),
+    address: get("address"),
+    church: get("church"),
+    emergency: get("emergency"),
+    emergencyPhone: get("emergencyPhone"),
+    guardian: get("guardian"),
+    guardianPhone: get("guardianPhone"),
+    guardianConsent,
+    notes: get("notes"),
+    status: "Pending",
+    createdAt: serverTimestamp()
+  };
+
+  try {
+    const docRef = await addDoc(collection(db, "camp_registrations"), registration);
+    form.style.display = "none";
+    showMessage(
+      "REGISTRATION SUCCESSFUL!\n\nThank you, " + registration.fullname +
+      "!\n\nYour Registration ID:\n" + docRef.id +
+      "\n\nStatus: PENDING VERIFICATION\n\nPlease save your registration ID for reference.",
+      "success"
+    );
+  } catch (error) {
+    console.error("Registration error:", error);
+    showMessage("Unable to submit your registration. Please check your internet connection, confirm that Cloud Firestore is enabled, and verify that your Firestore security rules allow valid submissions.", "error");
+    button.disabled = false;
+    button.textContent = "SUBMIT REGISTRATION";
+  }
+});
+</script>
+</body>
+</html>
